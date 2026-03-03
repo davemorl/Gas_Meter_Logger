@@ -1,0 +1,34 @@
+# sdkconfig.defaults — Gas_Meter_Logger
+# Applied on top of ESP-IDF defaults when sdkconfig does not exist.
+# Run: idf.py set-target esp32s3 && idf.py build
+
+# ── Target ──────────────────────────────────────────────────────────────────
+CONFIG_IDF_TARGET="esp32s3"
+
+# ── Flash ───────────────────────────────────────────────────────────────────
+# Adafruit ESP32-S3 Feather 8MB Flash w.FL
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="8MB"
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# ── Partition table ─────────────────────────────────────────────────────────
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# ── OTA ─────────────────────────────────────────────────────────────────────
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# ── Wi-Fi ───────────────────────────────────────────────────────────────────
+CONFIG_ESP_WIFI_SOFTAP_SUPPORT=y
+
+# ── HTTP server ─────────────────────────────────────────────────────────────
+# Allow larger URI handlers (status + update + mqtt pages)
+CONFIG_HTTPD_MAX_URI_HANDLERS=16
+
+# ── Logging ─────────────────────────────────────────────────────────────────
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_DEFAULT_LEVEL=3
+
+# ── Stack sizes ─────────────────────────────────────────────────────────────
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=4096

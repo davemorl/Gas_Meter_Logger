@@ -1,0 +1,5 @@
+build/
+sdkconfig
+managed_components/
+.idf_cmake_stubs/
+dependencies.lock
